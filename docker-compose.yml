@@ -1,0 +1,21 @@
+# JustOTT Docker Compose
+# This file starts Meilisearch for local development
+version: '3.8'
+
+services:
+  meilisearch:
+    image: getmeili/meilisearch:v1.12
+    container_name: justott-meilisearch
+    ports:
+      - "7700:7700"
+    environment:
+      - MEILI_MASTER_KEY=your_master_key_here
+      - MEILI_ENV=development
+      - MEILI_NO_ANALYTICS=true
+    volumes:
+      - meilisearch_data:/meili_data
+    restart: unless-stopped
+
+volumes:
+  meilisearch_data:
+    driver: local
